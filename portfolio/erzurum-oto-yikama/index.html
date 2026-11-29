@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karlı Köpük Oto Yıkama, Erzurum | Konsept Web Sitesi</title>
+<meta name="description" content="Erzurum için hazırlanmış kurgusal oto yıkama konsept web sitesi. App Skies web tasarım portfolyosu.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Palette: asphalt, ice, snow white, safety yellow */
+:root{--asphalt:#10151c;--steel:#1d3a5f;--ice:#cfe6f7;--snow:#f4f8fb;--yellow:#ffc928;--ink:#10151c}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:17px/1.6 Barlow,sans-serif;color:var(--ink);background:var(--snow)}
+h1,h2,h3{font-family:'Barlow Condensed',sans-serif;line-height:1;letter-spacing:.01em}
+a{color:inherit}.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.banner{background:var(--yellow);font-size:14px;text-align:center;padding:6px 12px;font-weight:600}
+.banner a{text-decoration:underline}
+header.top{background:var(--asphalt);color:#fff}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px;gap:16px;flex-wrap:wrap}
+.brand{font:800 26px 'Barlow Condensed';letter-spacing:.04em;text-decoration:none}
+.brand span{color:var(--yellow)}
+nav a{margin-left:22px;text-decoration:none;font-weight:500}nav a:hover,nav a:focus-visible{color:var(--yellow)}
+.hero{background:var(--asphalt);color:#fff;padding:56px 0 72px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(52px,10vw,120px);font-weight:800;max-width:11ch}
+.hero p{max-width:46ch;margin:22px 0 28px;color:#c9d6e3;font-size:19px}
+.temp{display:inline-block;background:var(--steel);padding:6px 14px;border-radius:2px;font-weight:600;margin-bottom:20px}
+.btn{display:inline-block;background:var(--yellow);color:var(--ink);padding:14px 28px;font:700 20px 'Barlow Condensed';letter-spacing:.04em;text-decoration:none;border:0;cursor:pointer}
+.btn:hover,.btn:focus-visible{background:#fff}
+.btn.ghost{background:transparent;color:#fff;border:2px solid #ffffff55;margin-left:10px}
+/* before/after slider = the one memorable element */
+.ba{position:relative;margin-top:-40px;aspect-ratio:8/3;max-width:1000px;border:6px solid var(--asphalt);background:#dfe9f1;overflow:hidden;user-select:none;touch-action:pan-y}
+.ba .layer{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center}
+.ba .layer.dirty{background:linear-gradient(#b9b4aa,#8c8578)}
+.ba .layer.clean{background:linear-gradient(#e6f2fb,#b5d4ec);clip-path:inset(0 0 0 50%)}
+.car{width:88%}
+.tag{position:absolute;top:12px;font:700 18px 'Barlow Condensed';background:var(--asphalt);color:#fff;padding:3px 10px}
+.dirty .tag{left:12px}.clean .tag{right:12px;background:var(--yellow);color:var(--ink)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba .knob{position:absolute;top:0;bottom:0;left:50%;width:4px;background:var(--yellow);pointer-events:none}
+.ba:focus-within{outline:3px solid var(--yellow);outline-offset:3px}
+section{padding:72px 0}
+h2{font-size:clamp(36px,6vw,60px);font-weight:700;margin-bottom:28px}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0;border:2px solid var(--asphalt)}
+.price>div{padding:26px;border-right:2px solid var(--asphalt);background:#fff}
+.price>div:last-child{border-right:0}
+.price h3{font-size:32px}.price .tl{font:800 44px 'Barlow Condensed';color:var(--steel);margin:6px 0 10px}
+.price ul{padding-left:18px;font-size:16px}
+.price .pick{background:var(--yellow)}.price .pick .tl{color:var(--ink)}
+.winter{background:var(--steel);color:#fff}
+.winter .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:36px}
+.winter h3{font-size:28px;color:var(--yellow);margin-bottom:8px}
+.hours{display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between}
+.hours table{border-collapse:collapse;min-width:260px}.hours td{padding:6px 24px 6px 0;border-bottom:1px solid #c8d4de}
+form{display:grid;gap:12px;max-width:420px}
+input[type=text],input[type=tel],select{padding:12px;border:2px solid var(--asphalt);font:inherit;background:#fff}
+footer{background:var(--asphalt);color:#9fb0c2;font-size:14px;padding:28px 0}
+footer a{color:var(--yellow)}
+@media(max-width:640px){nav a{margin:0 14px 0 0}.price>div{border-right:0;border-bottom:2px solid var(--asphalt)}.btn.ghost{margin:10px 0 0}}
+@media(prefers-reduced-motion:no-preference){.hero h1{animation:rise .7s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(18px)}}}
+</style></head><body>
+<div class="banner">Konsept çalışma: Bu site App Skies web tasarım portfolyosu için hazırlanmış kurgusal bir örnektir. <a href="../index.html">Portfolyoya dön</a></div>
+<header class="top"><div class="wrap"><a class="brand" href="#">KARLI <span>KÖPÜK</span></a>
+<nav aria-label="Ana menü"><a href="#paketler">Paketler</a><a href="#kis">Kış bakımı</a><a href="#randevu">Randevu</a></nav></div></header>
+<main>
+<div class="hero"><div class="wrap">
+<span class="temp">Erzurum, bugün -14°C. Yıkama bölümümüz ısıtmalı.</span>
+<h1>Tuzu gider, parlaklık kalır.</h1>
+<p>Erzurum kışında yollara atılan tuz boyayı ve alt takımı yer. Isıtmalı kapalı yıkama alanımızda aracınızı donmadan yıkıyor, alt şasiyi basınçlı suyla temizliyoruz.</p>
+<a class="btn" href="#randevu">Randevu al</a><a class="btn ghost" href="#paketler">Fiyatları gör</a></div></div>
+<div class="wrap"><div class="ba" id="ba">
+<div class="layer dirty"><span class="tag">Yıkamadan önce</span><svg viewBox="0 0 800 300" class="car" aria-hidden="true"><path d="M60 220 L90 150 Q110 110 170 100 L300 70 Q340 60 400 60 L520 62 Q580 66 620 110 L690 140 Q740 150 745 200 L745 225 Q745 240 730 240 L70 240 Q58 240 60 220Z" fill="#5a4a3a"/><path d="M200 108 L310 82 L400 80 L400 140 L170 140Z M425 80 L520 82 Q560 90 585 140 L425 140Z" fill="#8f8678"/><circle cx="210" cy="240" r="46" fill="#111"/><circle cx="210" cy="240" r="22" fill="#6d6459"/><circle cx="590" cy="240" r="46" fill="#111"/><circle cx="590" cy="240" r="22" fill="#6d6459"/><g fill="#e9e4da" opacity=".85"><circle cx="150" cy="215" r="14"/><circle cx="300" cy="225" r="18"/><circle cx="480" cy="212" r="16"/><circle cx="660" cy="222" r="15"/><circle cx="400" cy="170" r="10"/><circle cx="250" cy="160" r="9"/></g></svg></div>
+<div class="layer clean" id="clean"><span class="tag">Yıkamadan sonra</span><svg viewBox="0 0 800 300" class="car" aria-hidden="true"><path d="M60 220 L90 150 Q110 110 170 100 L300 70 Q340 60 400 60 L520 62 Q580 66 620 110 L690 140 Q740 150 745 200 L745 225 Q745 240 730 240 L70 240 Q58 240 60 220Z" fill="#1d3a5f"/><path d="M200 108 L310 82 L400 80 L400 140 L170 140Z M425 80 L520 82 Q560 90 585 140 L425 140Z" fill="#bfe3ff"/><circle cx="210" cy="240" r="46" fill="#111"/><circle cx="210" cy="240" r="22" fill="#e8eef5"/><circle cx="590" cy="240" r="46" fill="#111"/><circle cx="590" cy="240" r="22" fill="#e8eef5"/><path d="M120 180 L680 180" stroke="#ffffff55" stroke-width="4"/></svg></div>
+<div class="knob" id="knob"></div>
+<input type="range" min="0" max="100" value="50" id="slider" aria-label="Önce ve sonra karşılaştırma kaydırıcısı"></div></div>
+
+<section id="paketler"><div class="wrap"><h2>Üç paket, net fiyat</h2>
+<div class="price">
+<div><h3>Hızlı yıkama</h3><div class="tl">250 TL</div><ul><li>Köpükle dış yıkama</li><li>Cam ve jant temizliği</li><li>Kurulama</li></ul></div>
+<div class="pick"><h3>Kış paketi</h3><div class="tl">450 TL</div><ul><li>Hızlı yıkama dahil</li><li>Alt şasi tuz temizliği</li><li>Kapı fitili ve kilit buz çözücü bakımı</li></ul></div>
+<div><h3>Detaylı bakım</h3><div class="tl">1.400 TL</div><ul><li>İç temizlik ve koltuk yıkama</li><li>Cila ve seramik koruma</li><li>Motor bölümü temizliği</li></ul></div></div>
+<p style="margin-top:12px;font-size:14px">Fiyatlar örnek amaçlıdır.</p></div></section>
+
+<section id="kis" class="winter"><div class="wrap"><h2>Erzurum kışına göre yıkama</h2><div class="cols">
+<div><h3>Isıtmalı bölme</h3><p>Su donmaz, kapı ve cam yıkama sonrası buzlanmaz. Yıkama sonrası aracı sıcak havayla kurutuyoruz.</p></div>
+<div><h3>Alt takım tuz yıkama</h3><p>Tuz paslanmanın ana nedeni. Şasi, tampon içi ve davlumbaz altlarını ayrı bir hatta temizliyoruz.</p></div>
+<div><h3>Kilit ve fitil koruması</h3><p>Kapı fitillerine silikon, kilitlere buz çözücü uygulayarak ertesi sabah kapının açılmasını garantiliyoruz.</p></div></div></div></section>
+
+<section id="randevu"><div class="wrap hours"><div><h2>Randevu</h2>
+<form id="f" onsubmit="event.preventDefault();document.getElementById('ok').hidden=false;this.reset()">
+<input type="text" required placeholder="Ad soyad" aria-label="Ad soyad"><input type="tel" required placeholder="Telefon" aria-label="Telefon">
+<select aria-label="Paket"><option>Hızlı yıkama</option><option selected>Kış paketi</option><option>Detaylı bakım</option></select>
+<button class="btn" type="submit">Randevu talep et</button><p id="ok" hidden>Talebiniz alındı. Bu form demodur, veri gönderilmez.</p></form></div>
+<div><h2>Çalışma saatleri</h2><table><tr><td>Pazartesi - Cumartesi</td><td>08:00 - 19:00</td></tr><tr><td>Pazar</td><td>10:00 - 17:00</td></tr></table>
+<p style="margin-top:14px">Yakutiye, Erzurum<br>0 (442) 000 00 00 (örnek)</p></div></div></section>
+</main>
+<footer><div class="wrap">Konsept tasarım: <a href="https://appskies.com">App Skies</a>. İşletme ve iletişim bilgileri kurgusaldır.</div></footer>
+<script>
+/* Slider: reveal the clean car by clipping its layer from the left edge. */
+const s=document.getElementById('slider'),c=document.getElementById('clean'),k=document.getElementById('knob');
+const upd=()=>{c.style.clipPath='inset(0 0 0 '+s.value+'%)';k.style.left=s.value+'%'};
+s.addEventListener('input',upd);upd();
+</script></body></html>

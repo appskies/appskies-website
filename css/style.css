@@ -39,6 +39,7 @@
 
 html {
     scroll-behavior: smooth;
+    overflow-x: clip;
 }
 
 body {
@@ -780,12 +781,14 @@ img {
         gap: 28px;
         transform: translateX(100%);
         opacity: 0;
+        visibility: hidden;
         transition: var(--transition);
     }
 
     .nav-links.active {
         transform: translateX(0);
         opacity: 1;
+        visibility: visible;
     }
 
     .nav-links a {

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zeytin ve Tuz, İzmir | Konsept Web Sitesi</title>
+<meta name="description" content="İzmir için hazırlanmış kurgusal Ege mutfağı restoranı konsept web sitesi. App Skies web tasarım portfolyosu.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Palette: Aegean deep blue, whitewash, olive, lemon */
+:root{--sea:#0b2a4a;--sea2:#14406b;--wash:#f6f5f0;--olive:#6b7a2f;--lemon:#f2d94e;--ink:#0b2a4a}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:17px/1.65 Figtree,sans-serif;color:var(--ink);background:var(--wash)}
+h1,h2,h3{font-family:Fraunces,serif;font-weight:400;line-height:1.05}
+a{color:inherit}.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.note{background:var(--lemon);text-align:center;font-size:14px;padding:6px 12px;font-weight:500}
+.hero{background:var(--sea);color:var(--wash);padding:28px 0 0;overflow:hidden}
+.hero nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.logo{font:600 22px Fraunces,serif;text-decoration:none}
+.hero nav a:not(.logo){margin-left:22px;text-decoration:none}
+.hero nav a:hover,.hero nav a:focus-visible{color:var(--lemon)}
+.hero h1{font-size:clamp(54px,11vw,140px);font-style:italic;margin:60px 0 16px;max-width:9ch}
+.hero p{max-width:44ch;color:#c7d6e6;font-size:19px}
+.btn{display:inline-block;margin:28px 0 56px;background:var(--lemon);color:var(--sea);padding:14px 26px;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:17px}
+.btn:hover,.btn:focus-visible{background:#fff}
+/* the memorable element: a layered wave edge between sea and whitewash */
+.wave{display:block;width:100%;height:70px;margin-bottom:-1px}
+section{padding:72px 0}
+h2{font-size:clamp(36px,5.5vw,58px);margin-bottom:22px}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.story p+p{margin-top:14px}
+.story .fact{border-left:4px solid var(--olive);padding-left:20px}
+.fact b{font:600 28px Fraunces,serif;display:block}
+.fact+.fact{margin-top:22px}
+[role=tablist]{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+[role=tab]{font:inherit;padding:9px 20px;border-radius:999px;border:2px solid var(--sea);background:transparent;color:var(--sea);cursor:pointer}
+[role=tab][aria-selected=true]{background:var(--sea);color:var(--wash)}
+.dishes{list-style:none;padding:0;max-width:720px}
+.dishes li{display:flex;align-items:baseline;gap:12px;padding:12px 0}
+.dishes li div{max-width:46ch}.dishes b{font:600 22px Fraunces,serif;display:block}
+.dishes span{font-size:15px;color:#3d5877}
+.dishes i{flex:1;border-bottom:2px dotted #9db0c4;transform:translateY(-6px)}
+.dishes em{font-style:normal;font-weight:600;white-space:nowrap}
+.res{background:var(--sea2);color:var(--wash)}
+.res .grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+form{display:grid;gap:12px}
+label{font-size:14px}
+input,select{width:100%;padding:12px;border-radius:8px;border:0;font:inherit;margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.res .btn{margin:6px 0 0;justify-self:start}
+table{border-collapse:collapse}td{padding:5px 22px 5px 0;border-bottom:1px solid #ffffff33}
+footer{background:var(--sea);color:#a9bdd2;font-size:14px;padding:26px 0}
+footer a{color:var(--lemon)}
+@media(max-width:700px){.story,.res .grid{grid-template-columns:1fr}.hero nav a:not(.logo){margin:0 16px 0 0}.dishes li{flex-wrap:wrap}.dishes i{display:none}}
+@media(prefers-reduced-motion:no-preference){.hero h1{animation:rise .8s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(20px)}}}
+</style></head><body>
+<div class="note">Konsept çalışma: Bu site App Skies web tasarım portfolyosu için hazırlanmış kurgusal bir örnektir. <a href="../index.html">Portfolyoya dön</a></div>
+<header class="hero"><div class="wrap"><nav aria-label="Ana menü"><a class="logo" href="#">Zeytin ve Tuz</a><div><a href="#hikaye">Hikaye</a><a href="#menu">Menü</a><a href="#rezervasyon">Rezervasyon</a></div></nav>
+<h1>Ege'nin sofrası, Kordon'da.</h1>
+<p>Sabah balıkçıdan gelen balık, bahçeden gelen otlar, ocakta yavaş pişen mezeler. Alsancak'ta deniz kenarında akşam yemeği.</p>
+<a class="btn" href="#rezervasyon">Masa ayırt</a></div>
+<svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q180 0 360 36 T720 34 T1080 36 T1440 30 V70 H0Z" fill="#14406b"/><path d="M0 52 Q200 18 400 50 T800 48 T1200 50 T1440 44 V70 H0Z" fill="#f6f5f0"/></svg></header>
+<main>
+<section id="hikaye"><div class="wrap story"><div><h2>Mevsimi neyse o</h2>
+<p>Menümüz haftada bir değişir. Pazardan ne geliyorsa onunla çalışırız: Urla'dan zeytinyağı, Karaburun'dan peynir, Çeşme koylarından balık.</p>
+<p>Mutfağımız ailemizin Ege tariflerini bugünün tabağına taşır. Hiçbir şey acele edilmez.</p></div>
+<div><div class="fact"><b>Her gün taze balık</b>Sabah teknelerden alınır, akşam servis edilir.</div>
+<div class="fact"><b>Urla zeytinyağı</b>Soğuk sıkım, her masada.</div>
+<div class="fact"><b>Deniz kenarı teras</b>Gün batımında 60 kişilik açık alan.</div></div></div></section>
+<section id="menu" style="background:#fff"><div class="wrap"><h2>Bu haftanın menüsü</h2>
+<div role="tablist" aria-label="Menü bölümleri"><button role="tab" aria-selected="true" data-t="0">Mezeler</button><button role="tab" aria-selected="false" data-t="1">Ana yemek</button><button role="tab" aria-selected="false" data-t="2">Tatlı</button></div><ul class="dishes" role="tabpanel"  data-p="0"><li><div><b>Haydari</b><span>Süzme yoğurt, taze nane, sızma zeytinyağı</span></div><i></i><em>180 TL</em></li><li><div><b>Ot kavurma</b><span>Radika, şevketi bostan, limon</span></div><i></i><em>210 TL</em></li><li><div><b>Girit ezmesi</b><span>Ceviz ve lor, ince çekilmiş</span></div><i></i><em>190 TL</em></li><li><div><b>Karides güveç</b><span>Tereyağı, sarımsak, kaşar</span></div><i></i><em>320 TL</em></li></ul><ul class="dishes" role="tabpanel" hidden data-p="1"><li><div><b>Çipura ızgara</b><span>Günün balığı, roka ve limon</span></div><i></i><em>520 TL</em></li><li><div><b>Levrek buğulama</b><span>Ege otları ve beyaz şarap</span></div><i></i><em>560 TL</em></li><li><div><b>Kuzu tandır</b><span>Közlenmiş patlıcan yatağında</span></div><i></i><em>610 TL</em></li><li><div><b>Midye dolma</b><span>Baharatlı pilav, 8 adet</span></div><i></i><em>240 TL</em></li></ul><ul class="dishes" role="tabpanel" hidden data-p="2"><li><div><b>İzmir lokması</b><span>Yeni sıcak, şerbetli</span></div><i></i><em>170 TL</em></li><li><div><b>Sakızlı muhallebi</b><span>Mastika, antep fıstığı</span></div><i></i><em>150 TL</em></li><li><div><b>Boyoz ve kumru</b><span>Kahvaltı saatinde</span></div><i></i><em>140 TL</em></li></ul>
+<p style="margin-top:14px;font-size:14px">Fiyatlar ve yemekler örnek amaçlıdır.</p></div></section>
+<section id="rezervasyon" class="res"><div class="wrap grid"><div><h2>Rezervasyon</h2>
+<form onsubmit="event.preventDefault();document.getElementById('ok').hidden=false;this.reset()">
+<label>Ad soyad<input required></label>
+<div class="two"><label>Tarih<input type="date" required></label><label>Saat<select><option>19:00</option><option>20:00</option><option>21:00</option><option>22:00</option></select></label></div>
+<label>Kişi sayısı<select><option>2</option><option>4</option><option>6</option><option>8+</option></select></label>
+<button class="btn" type="submit">Rezervasyon talep et</button><p id="ok" hidden>Talebiniz alındı. Bu form demodur, veri gönderilmez.</p></form></div>
+<div><h2>Bize ulaşın</h2><p>Kordon Boyu, Alsancak, İzmir<br>0 (232) 000 00 00 (örnek)</p><br>
+<table><tr><td>Salı - Pazar</td><td>12:00 - 23:30</td></tr><tr><td>Pazartesi</td><td>Kapalı</td></tr></table></div></div></section>
+</main>
+<footer><div class="wrap">Konsept tasarım: <a href="https://appskies.com">App Skies</a>. İşletme ve iletişim bilgileri kurgusaldır.</div></footer>
+<script>
+/* Menu tabs: show the panel matching the selected tab. */
+const tabs=[...document.querySelectorAll('[role=tab]')],panels=[...document.querySelectorAll('[role=tabpanel]')];
+tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-selected',x===t));panels.forEach(p=>p.hidden=p.dataset.p!==t.dataset.t)}));
+</script></body></html>
