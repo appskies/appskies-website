@@ -10,8 +10,12 @@
     <meta property="og:description" content="Websites App Skies designs and builds for clinics, restaurants and local businesses.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://appskies.com/portfolio/">
-    <meta property="og:image" content="https://appskies.com/assets/images/portfolio/dentessa.webp">
+    <meta property="og:image" content="https://appskies.com/assets/images/portfolio/dentessa-share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Web Design Portfolio | App Skies">
+    <meta name="twitter:description" content="Websites App Skies designs and builds for clinics, restaurants and local businesses.">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/icon-2.png">
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/icon-2.png">
@@ -128,6 +132,7 @@
         }
         /* The screenshot is a tall full-page capture; hovering scrolls it to show the rest of the site */
         .browser-view {
+            --view-ratio: 0.625; /* frame height / width, must match aspect-ratio below */
             aspect-ratio: 16 / 10;
             overflow: hidden;
         }
@@ -138,7 +143,8 @@
         }
         .project:hover .browser-view img,
         .project:focus-within .browser-view img {
-            transform: translateY(calc(-100% + 100cqw * 0.625));
+            /* Slide up by (image height - frame height); never move down if the image is short */
+            transform: translateY(min(0px, calc(-100% + 100cqw * var(--view-ratio))));
         }
         .browser-view {
             container-type: inline-size;
@@ -196,8 +202,7 @@
         .project .btn {
             padding: 13px 28px;
         }
-        .btn:focus-visible,
-        .browser:focus-visible {
+        .btn:focus-visible {
             outline: 2px solid var(--primary-blue);
             outline-offset: 3px;
         }
