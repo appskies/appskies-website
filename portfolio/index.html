@@ -1,18 +1,402 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Web Tasarım Portfolyosu | App Skies</title>
-<meta name="description" content="App Skies web tasarım portfolyosu: müşterilerimiz için hazırladığımız web siteleri ve farklı sektörler için konsept çalışmalar.">
-<link rel="stylesheet" href="../css/style.css">
-<link rel="icon" type="image/png" href="../assets/icons/icon-2.png">
-<style>.pf{max-width:1000px;margin:0 auto;padding:120px 24px 80px}.pf h1{font-size:clamp(34px,5vw,52px);margin-bottom:12px}.pf>p{max-width:60ch;margin-bottom:36px}
-.pf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
-.pf-card{display:block;padding:28px;border:1px solid #8885;border-radius:12px;text-decoration:none;color:inherit}
-.pf-card:hover,.pf-card:focus-visible{border-color:#f2b705}.pf-card h2{font-size:24px;margin:8px 0}.pf-card small{opacity:.7}</style></head><body>
-<header class="header"><div class="container"><nav class="nav"><a href="../index.html" class="logo"><img src="../assets/images/logo.png" alt="App Skies Logo"></a></nav></div></header>
-<main class="pf"><h1>Web tasarım portfolyosu</h1>
-<p>Müşterilerimiz için hazırladığımız web siteleri ve farklı sektörler için tasarladığımız konsept çalışmalar. Konsept çalışmalar kurgusal işletmeler içindir.</p>
-<div class="pf-grid">
-<a class="pf-card" href="https://dentessaclinic.com/" rel="noopener"><small>Girne (KKTC), diş kliniği</small><h2>Dentessa Dental Klinik</h2><p>Tedavi başına ayrı sayfaları olan, SEO uyumlu Türkçe klinik sitesi. Tasarım ve geliştirme App Skies.</p></a>
-<a class="pf-card" href="erzurum-oto-yikama/"><small>Erzurum, oto yıkama</small><h2>Karlı Köpük Oto Yıkama</h2><p>Kış koşullarına göre kurgulanmış, önce/sonra kaydırıcılı ve paket fiyatlı site.</p></a>
-<a class="pf-card" href="izmir-restoran/"><small>İzmir, restoran</small><h2>Zeytin ve Tuz</h2><p>Ege mutfağı için sekmeli menü ve rezervasyon formu olan site.</p></a>
-</div></main></body></html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Design Portfolio | App Skies</title>
+    <meta name="description" content="Websites App Skies designs and builds for clinics, restaurants and local businesses, from first sketch to launch.">
+    <link rel="canonical" href="https://appskies.com/portfolio/">
+    <meta property="og:title" content="Web Design Portfolio | App Skies">
+    <meta property="og:description" content="Websites App Skies designs and builds for clinics, restaurants and local businesses.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://appskies.com/portfolio/">
+    <meta property="og:image" content="https://appskies.com/assets/images/portfolio/dentessa-share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Web Design Portfolio | App Skies">
+    <meta name="twitter:description" content="Websites App Skies designs and builds for clinics, restaurants and local businesses.">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/icon-2.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/icon-2.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ===== Portfolio page: reuses the Apps page layout and the site tokens from style.css ===== */
+        .portfolio-page {
+            padding: 150px 0 100px;
+            background: var(--bg-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Keep content above the decorative background image */
+        .portfolio-page .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Grid children may shrink below their content width (stops long URLs pushing the page sideways) */
+        .project,
+        .project-info,
+        .browser {
+            min-width: 0;
+        }
+
+        /* Page heading, same treatment as "Our Apps" */
+        .portfolio-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+        .portfolio-header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .portfolio-header p {
+            color: var(--text-light);
+            font-size: 1.15rem;
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        /* ===== Project cards ===== */
+        .project {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 24px;
+            padding: 24px;
+            transition: var(--transition);
+        }
+        .project:hover {
+            border-color: rgba(0, 160, 255, 0.25);
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* Featured client project: screenshot left, story right */
+        .project-featured {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        /* Concept projects: two columns */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+        .project-grid .project-info {
+            padding: 24px 8px 8px;
+        }
+
+        /* ===== Browser frame around each screenshot ===== */
+        .browser {
+            display: block;
+            border-radius: 14px;
+            overflow: hidden;
+            background: var(--bg-darker);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: var(--shadow-card);
+        }
+        .browser-bar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 14px;
+            background: #1a2438;
+        }
+        .browser-bar i {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.18);
+        }
+        .browser-bar span {
+            flex: 1;
+            margin-left: 10px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-light);
+            font-size: 0.78rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        /* The screenshot is a tall full-page capture; hovering scrolls it to show the rest of the site */
+        .browser-view {
+            --view-ratio: 0.625; /* frame height / width, must match aspect-ratio below */
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+        }
+        .browser-view img {
+            width: 100%;
+            height: auto;
+            transition: transform 6s ease-in-out;
+        }
+        .project:hover .browser-view img,
+        .project:focus-within .browser-view img {
+            /* Slide up by (image height - frame height); never move down if the image is short */
+            transform: translateY(min(0px, calc(-100% + 100cqw * var(--view-ratio))));
+        }
+        .browser-view {
+            container-type: inline-size;
+        }
+
+        /* ===== Project text ===== */
+        .project-tag {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            background: rgba(0, 160, 255, 0.12);
+            color: var(--primary-blue);
+        }
+        .project-tag.concept {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-light);
+        }
+        .project-info h2 {
+            font-size: 2rem;
+            line-height: 1.2;
+            margin-bottom: 6px;
+        }
+        .project-info h3 {
+            font-size: 1.4rem;
+            line-height: 1.25;
+            margin-bottom: 4px;
+        }
+        .project-place {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+        }
+        .project-info p.project-desc {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            max-width: 52ch;
+        }
+        /* What we delivered, shown as small chips */
+        .project-scope {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 28px;
+        }
+        .project-scope li {
+            padding: 6px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        .project .btn {
+            padding: 13px 28px;
+        }
+        .btn:focus-visible {
+            outline: 2px solid var(--primary-blue);
+            outline-offset: 3px;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 900px) {
+            .project-featured,
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+            .project-featured {
+                gap: 24px;
+            }
+            .project-featured .project-info {
+                padding: 0 8px 8px;
+            }
+        }
+        @media (max-width: 768px) {
+            .portfolio-header h1 {
+                font-size: 2.2rem;
+            }
+            .project-info h2 {
+                font-size: 1.6rem;
+            }
+            .project {
+                padding: 16px;
+            }
+        }
+
+        /* Respect users who turn motion off */
+        @media (prefers-reduced-motion: reduce) {
+            .browser-view img {
+                transition: none;
+            }
+            .project:hover .browser-view img,
+            .project:focus-within .browser-view img {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (same as every other page) -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="../index.html" class="logo">
+                    <img src="../assets/images/logo.png" alt="App Skies Logo">
+                </a>
+                <button class="mobile-menu-btn" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../about.html">About</a></li>
+                    <li><a href="../apps.html">Apps</a></li>
+                    <li><a href="./" class="active">Portfolio</a></li>
+                    <li><a href="../privacy.html">Privacy Policy</a></li>
+                    <li><a href="../terms.html">Term &amp; Condition</a></li>
+                    <li><a href="../contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Portfolio Content -->
+    <main class="portfolio-page">
+        <div class="hero-bg">
+            <img src="../assets/images/BG2-1.webp" alt="" class="hero-bg-image">
+        </div>
+        <div class="container">
+            <div class="portfolio-header">
+                <h1>Web Design Portfolio</h1>
+                <p>Websites we design and build for clinics, restaurants and local businesses, from the first sketch to launch.</p>
+            </div>
+
+            <!-- Client project: Dentessa -->
+            <article class="project project-featured">
+                <a class="browser" href="https://www.dentessaclinic.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                    <div class="browser-bar"><i></i><i></i><i></i><span>dentessaclinic.com</span></div>
+                    <div class="browser-view"><img src="../assets/images/portfolio/dentessa.webp" alt="" loading="eager" width="1100" height="1987"></div>
+                </a>
+                <div class="project-info">
+                    <span class="project-tag">Client project</span>
+                    <h2>Dentessa Dental Clinic</h2>
+                    <p class="project-place">Dental clinic in Kyrenia, North Cyprus</p>
+                    <p class="project-desc">A Turkish-language clinic website with its own page for every treatment, a doctors section and one-tap WhatsApp booking, built to be found in local search.</p>
+                    <ul class="project-scope">
+                        <li>Design</li>
+                        <li>Development</li>
+                        <li>Local SEO</li>
+                    </ul>
+                    <a href="https://www.dentessaclinic.com/" target="_blank" rel="noopener" class="btn btn-primary">Visit the live site</a>
+                </div>
+            </article>
+
+            <!-- Concept projects -->
+            <div class="project-grid">
+                <article class="project">
+                    <a class="browser" href="erzurum-oto-yikama/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                        <div class="browser-bar"><i></i><i></i><i></i><span>Karlı Köpük Oto Yıkama</span></div>
+                        <div class="browser-view"><img src="../assets/images/portfolio/erz.webp" alt="" loading="lazy" width="1100" height="1987"></div>
+                    </a>
+                    <div class="project-info">
+                        <span class="project-tag concept">Concept</span>
+                        <h3>Karlı Köpük Car Wash</h3>
+                        <p class="project-place">Car wash in Erzurum, Turkey</p>
+                        <p class="project-desc">Built around Erzurum's winters, with a before and after slider and clear package prices.</p>
+                        <a href="erzurum-oto-yikama/" target="_blank" rel="noopener" class="btn btn-secondary">View the concept</a>
+                    </div>
+                </article>
+
+                <article class="project">
+                    <a class="browser" href="izmir-restoran/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                        <div class="browser-bar"><i></i><i></i><i></i><span>Zeytin ve Tuz</span></div>
+                        <div class="browser-view"><img src="../assets/images/portfolio/izm.webp" alt="" loading="lazy" width="1100" height="1987"></div>
+                    </a>
+                    <div class="project-info">
+                        <span class="project-tag concept">Concept</span>
+                        <h3>Zeytin ve Tuz Restaurant</h3>
+                        <p class="project-place">Aegean restaurant in İzmir, Turkey</p>
+                        <p class="project-desc">A seaside restaurant site with a tabbed menu and a table booking form.</p>
+                        <a href="izmir-restoran/" target="_blank" rel="noopener" class="btn btn-secondary">View the concept</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <!-- Call to action, same block as the home page -->
+    <section class="contact">
+        <div class="container">
+            <div class="contact-content">
+                <h2>Need a Website for Your Business?</h2>
+                <p>Tell us what you do. App Skies designs, builds and launches it for you.</p>
+                <a href="../contact.html" class="btn btn-primary">Tell Us Your Idea</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="../assets/images/logo.png" alt="App Skies Logo" class="footer-logo">
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Instagram">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="17.5" cy="6.5" r="1.5"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Twitter/X">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Navigation</h4>
+                        <ul>
+                            <li><a href="../index.html">Home Page</a></li>
+                            <li><a href="../about.html">About Us</a></li>
+                            <li><a href="../apps.html">Apps</a></li>
+                            <li><a href="./">Portfolio</a></li>
+                            <li><a href="../contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Legal</h4>
+                        <ul>
+                            <li><a href="../terms.html">Terms & Conditions</a></li>
+                            <li><a href="../privacy.html">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 App Skies. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
